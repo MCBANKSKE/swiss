@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device‑width,initial‑scale=1">
+  <title>Swiss Visa Portal – Employment Visa</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f7f7;
+      margin: 0;
+      color: #333;
+    }
+    header {
+      background: #E30613;
+      color: white;
+      display: flex;
+      align-items: center;
+      padding: 0.8rem 1rem;
+    }
+    header .logo {
+      font-size: 1.25rem;
+      margin-right: 2rem;
+    }
+    nav a {
+      color: white;
+      margin-right: 1.5rem;
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+    .container {
+      background: white;
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 2rem;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+    }
+    h1, h2 { color: #E30613; }
+    .process-step {
+      display: flex;
+      align-items: center;
+      padding: 0.8rem 0;
+      border-bottom: 1px dashed #ccc;
+    }
+    .process-step:last-child {
+      border-bottom: none;
+    }
+    .step-num {
+      width: 32px;
+      height: 32px;
+      border: 2px solid #E30613;
+      color: #E30613;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 0.8rem;
+    }
+    .apply-btn {
+      background: #E30613;
+      color: white;
+      padding: 0.8rem 1.2rem;
+      border: none;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-top: 1rem;
+      border-radius: 3px;
+    }
+    footer {
+      background: #eee;
+      padding: 1.5rem;
+      font-size: 0.9rem;
+      text-align: center;
+      margin-top: 3rem;
+    }
+    @media (max-width: 600px) {
+      .container { margin: 1rem; padding: 1rem; }
+      nav { display: flex; flex-wrap: wrap; }
+      nav a { margin-bottom: 0.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">swiss‑visa.ch</div>
+    <nav>
+      <a href="#overview">Overview</a>
+      <a href="#steps">Steps</a>
+      <a href="#docs">Documents</a>
+      <a href="#apply">Apply</a>
+    </nav>
+  </header>
+
+  <div class="container" id="overview">
+    <h1>Employment Visa (Type D)</h1>
+    <p>Use this portal to apply for a <strong>Switzerland Employment (National) Visa</strong> backed by cantonal approval & work permit authorisation. For stays longer than 90 days.</p>
+  </div>
+
+  <div class="container" id="steps">
+    <h2>Step-by-Step Process</h2>
+    <div class="process-step">
+      <div class="step-num">1</div>
+      <div>Secure a job offer from a Swiss employer</div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">2</div>
+      <div>Employer submits permit request to canton</div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">3</div>
+      <div>Cantonal authority issues work authorisation</div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">4</div>
+      <div>Submit visa application on swiss-visa.ch</div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">5</div>
+      <div>Attend appointment at Swiss Embassy / Consulate</div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">6</div>
+      <div>Receive Entry Visa & travel to Switzerland</div>
+    </div>
+  </div>
+
+  <div class="container" id="docs">
+    <h2>Required Documents</h2>
+    <ul>
+      <li>Cantonal Work Permit Authorisation (original/copy)</li>
+      <li>Visa Application Form (filled online)</li>
+      <li>Passport (valid >6 months with blank pages)</li>
+      <li>Signed employment contract on letterhead</li>
+      <li>Recent photos per ICAO specs</li>
+      <li>Proof of qualifications or relevant experience</li>
+      <li>Proof of health insurance and funds if required</li>
+    </ul>
+  </div>
+
+  <div class="container" id="apply">
+    <h2>Start Your Application</h2>
+    <p>You must register, complete the form, upload documents, pay visa fee and book your appointment via <a href="https://www.swiss-visa.ch" target="_blank">swiss‑visa.ch</a>. Be aware that an appointment will be scheduled after form submission. Submissions are free of charge. ▸</p>
+    <button class="apply-btn" onclick="alert('You will be redirected to secure portal…')">Go to swiss‑visa.ch</button>
+  </div>
+
+  <!-- Visa Enquiry Section -->
+<div class="container" id="enquiry">
+    <h2>Visa Processing Enquiry</h2>
+    <p>Check the current status of your employment visa application by entering the details below:</p>
+    <form id="visaEnquiryForm" onsubmit="showProcessingModal(event)">
+      <label>Passport Number:<br>
+        <input type="text" name="passport" required style="width:100%; padding:8px; margin-bottom:1rem;">
+      </label>
+      <label>Employer ID:<br>
+        <input type="text" name="employer" required style="width:100%; padding:8px; margin-bottom:1rem;">
+      </label>
+      <label>Date of Birth:<br>
+        <input type="date" name="dob" required style="width:100%; padding:8px; margin-bottom:1rem;">
+      </label>
+      <button class="apply-btn" type="submit">Check Status</button>
+    </form>
+  </div>
+  
+  <!-- Modal Structure -->
+  <div id="modal" style="display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.5); z-index:9999; align-items:center; justify-content:center;">
+    <div style="background:#fff; padding:2rem; max-width:400px; width:90%; border-radius:5px; text-align:center; box-shadow:0 4px 12px rgba(0,0,0,0.2);">
+      <h3 style="color:#E30613;">Visa Status</h3>
+      <p style="margin-top:1rem;" id="modalMessage">Checking your application...</p>
+      <button onclick="closeModal()" style="margin-top:1.5rem; padding:0.6rem 1rem; background:#E30613; color:white; border:none; border-radius:3px;">Close</button>
+    </div>
+  </div>
+  
+  <script>
+    function showProcessingModal(event) {
+      event.preventDefault();
+      const form = document.getElementById('visaEnquiryForm');
+      const passport = form.passport.value;
+      const employer = form.employer.value;
+      const dob = form.dob.value;
+  
+      // Generate random reference number (e.g., VZ-9G2L8X7)
+      const refNumber = 'VZ-' + Math.random().toString(36).substring(2, 10).toUpperCase();
+  
+      document.getElementById('modal').style.display = 'flex';
+      document.getElementById('modalMessage').innerText = `Application under process...\n\nPassport: ${passport}\nEmployer ID: ${employer}\nDOB: ${dob}`;
+  
+      setTimeout(() => {
+        document.getElementById('modalMessage').innerText =
+          `Visa application under process.\n\nReference: ${refNumber}\nEstimated decision: 4–6 weeks.`;
+      }, 1200);
+    }
+  
+    function closeModal() {
+      document.getElementById('modal').style.display = 'none';
+    }
+  </script>
+  
+  
+
+  <footer>
+    <p>swiss‑visa.ch is the official Swiss visa application portal, operated under authority of the State Secretariat for Migration (SEM). Use it to apply for national visas (type D) with work permit authorisation. Fees and document requirements may vary by country / canton. For more info, visit the <em>federal migration site</em>.</p>
+  </footer>
+</body>
+</html>
